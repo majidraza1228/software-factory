@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, typecheck, test, coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:coverage
+
+  spec-check:
+    name: Spec linked and reviewed
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Code changes must come with an approved spec
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE"...HEAD)
+          echo "$changed"
+          if ! echo "$changed" | grep -qE '^src/'; then
+            echo "No src/ changes, spec not required."; exit 0
+          fi
+          specs=$(echo "$changed" | grep -E '^specs/TASK-[0-9]+.*\.md$' || true)
+          if [ -z "$specs" ]; then
+            echo "::error::src/ changed but no specs/TASK-*.md was updated. No spec, no code."; exit 1
+          fi
+          for s in $specs; do
+            grep -q '\*\*Verdict:\*\* APPROVE' "$s" || { echo "::error::$s has no reviewer APPROVE verdict."; exit 1; }
+          done
+          echo "Spec check passed: $specs"
