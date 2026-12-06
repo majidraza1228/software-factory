@@ -16,8 +16,11 @@ sub-agent; you are the orchestrator and do not write code yourself.
 4. **Build (green)**: use the **builder** sub-agent. It must finish with `npm run verify` passing.
 5. **Review**: use the **reviewer** sub-agent. On CHANGES REQUESTED, send findings to the **builder**,
    then review again. At most 2 loops, then stop and report.
-6. Commit `<TASK-ID>: <spec title>` (the git pre-commit hook runs secrets, lint, types, tests).
-7. **PR**: push the branch and open a PR from `.github/pull_request_template.md`. Paste the reviewer
+6. Confirm `.factory/runs/latest-verify.log` shows `exit: 0` from a run after the last code change
+   (the Stop hook lets a second stop through without re-verifying, so check it). If not, run
+   `npm run verify` and send failures back to the **builder**.
+7. Commit `<TASK-ID>: <spec title>` (the git pre-commit hook runs secrets, lint, types, tests).
+8. **PR**: push the branch and open a PR from `.github/pull_request_template.md`. Paste the reviewer
    verdict, the `npm run factory:trace` summary, and the last lines of `.factory/runs/latest-verify.log`.
 
 Report: branch, PR link, verify result, reviewer verdict.
