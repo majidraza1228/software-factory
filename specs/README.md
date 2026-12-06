@@ -8,4 +8,4 @@ Every backlog ticket becomes a spec here before any code is written.
 
 | Ticket | Title | Status |
 | --- | --- | --- |
-| [TASK-001](TASK-001-filter-and-paginate-tasks.md) | Filter, sort and paginate the task list | ready |
+| [TASK-001](TASK-001-filter-and-paginate-tasks.md) | Filter, sort and paginate the task list | in_review |
