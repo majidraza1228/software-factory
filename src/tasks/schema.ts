@@ -32,3 +32,25 @@ export interface Task {
   createdAt: string;
   updatedAt: string;
 }
+
+export const taskSort = z.enum(["createdAt", "-createdAt", "title", "-title"]);
+export type TaskSort = z.infer<typeof taskSort>;
+
+/** Query for `GET /tasks`. Non-strict: unknown query keys are ignored so existing clients keep working. */
+export const listTasksQuery = z.object({
+  status: z
+    .string()
+    .transform((s) =>
+      s
+        .split(",")
+        .map((part) => part.trim())
+        .filter((part) => part.length > 0),
+    )
+    .pipe(z.array(taskStatus).min(1))
+    .optional(),
+  q: z.string().optional(),
+  sort: taskSort.default("createdAt"),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+  offset: z.coerce.number().int().min(0).default(0),
+});
+export type ListTasksQuery = z.infer<typeof listTasksQuery>;
