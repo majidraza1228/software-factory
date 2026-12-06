@@ -9,4 +9,4 @@ Loaded when Claude works in `specs/`. Root `CLAUDE.md` still applies.
 - Stage ownership: humans or `/new-spec` write Problem..Non-functional; `planner` writes Design and
   Implementation plan; `builder` ticks AC boxes; `reviewer` writes Review notes. Don't edit another
   stage's section.
-- Status flow: `ready -> planned -> in_progress -> in_review -> done`. Update `specs/README.md` table too.
+- Status flow: `ready -> planned -> in_progress -> in_review -> done`. Status lives only in front-matter.
