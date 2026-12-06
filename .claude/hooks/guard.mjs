@@ -60,6 +60,11 @@ if (["Edit", "Write", "MultiEdit"].includes(tool)) {
 
 if (tool === "Bash") {
   const cmd = String(input.command ?? "");
+  // Secrets first, and never echo the raw command into stderr or the trace.
+  const secrets = findSecrets(cmd);
+  if (secrets.length > 0) block("guard", `Blocked: the command contains a secret (${secrets.join(", ")}).`, { tool });
+
+  const CMD_START = String.raw`(?:^|[;&|(]\s*|\$\(\s*|\x60\s*)`;
   const DANGEROUS = [
     [/--no-verify\b/, "skipping git hooks"],
     [/git\s+commit\b.*\s-n\b/, "skipping git hooks"],
@@ -68,15 +73,17 @@ if (tool === "Bash") {
     [/git\s+reset\s+--hard/, "hard reset"],
     [/\brm\s+-[a-z]*r[a-z]*f|\brm\s+-[a-z]*f[a-z]*r/, "recursive force delete"],
     [/core\.hooksPath/, "changing git hook configuration"],
-    [/(\bcat|\bless|\bmore|\bhead|\btail|\bsource|\bgrep|\bcp|\bscp)\b[^|;&]*\.env\b(?!\.example)/, "reading a secrets file"],
-    [/^\s*(printenv|env)\s*($|\|)/, "dumping environment variables"],
-    [/curl\b.*(-d|--data[a-z-]*|-F|--form)\s+@/, "uploading a local file"],
+    [/(\bcat|\bless|\bmore|\bhead|\btail|\bsource|\bgrep|\bcp|\bscp|\bbase64|\bxxd|\bstrings)\b[^|;&]*\.env\b(?!\.example)|(^|[\s;&|])\.\s+\S*\.env\b(?!\.example)|<\s*\S*\.env\b(?!\.example)/, "reading a secrets file"],
+    [new RegExp(`${CMD_START}printenv\\b`), "dumping environment variables"],
+    [new RegExp(`${CMD_START}(export\\s+-p|declare\\s+-x|set)\\s*($|[|;&>)\\x60])`), "dumping environment variables"],
+    [new RegExp(`${CMD_START}env\\s*($|[|;&>)\\x60]|-[0-9a-zA-Z]*\\s*($|[|;&>)\\x60]))`), "dumping environment variables"],
+    [/\/proc\/[^\s]*\/environ/, "dumping environment variables"],
+    [/\bcurl\b.*\s(-d|--data[a-z-]*|-F|--form[a-z-]*)(=|\s+)["']?([^\s"'=]*=)?@/, "uploading a local file"],
+    [/\bcurl\b.*\s(-T|--upload-file)(=|\s+)/, "uploading a local file"],
   ];
   for (const [pattern, why] of DANGEROUS) {
-    if (pattern.test(cmd)) block("guard", `Blocked shell command (${why}): ${cmd}`, { tool, cmd });
+    if (pattern.test(cmd)) block("guard", `Blocked shell command (${why}).`, { tool, rule: why });
   }
-  const secrets = findSecrets(cmd);
-  if (secrets.length > 0) block("guard", `Blocked: the command contains a secret (${secrets.join(", ")}).`, { tool });
   log("guard", "allow", { tool, cmd: cmd.slice(0, 200) });
 }
 
