@@ -71,6 +71,47 @@ npm run factory:parallel -- TASK-002 TASK-003   # one worktree + headless claude
 npm run factory:trace                           # inspect what happened
 ```
 
+## Put the factory in a new repo (Claude Code CLI, step by step)
+
+```bash
+# 1. One-time setup: Node 20+, git, Claude Code and the GitHub CLI
+npm install -g @anthropic-ai/claude-code
+claude            # sign in once, then /exit
+gh auth login     # the factory pushes branches and opens PRs
+
+# 2. Working folder + the factory
+mkdir -p ~/factory && cd ~/factory
+git clone https://github.com/majidraza1228/software-factory.git
+cd software-factory && npm install
+
+# 3. Create the target repo: an EMPTY repo at https://github.com/new (no README/license/.gitignore)
+
+# 4. Install the factory into it (asks for and confirms the repo before anything else)
+claude
+#   /new-factory https://github.com/<owner>/<your-repo>
+#   it clones to ~/factory/<your-repo>, copies + adapts the factory, proves the gates, pushes; then /exit
+
+# 5. Work in the new repo (fresh session so its hooks and CLAUDE.md load)
+cd ../<your-repo> && npm install
+claude
+#   /new-spec "<your first feature>"
+#   read specs/TASK-001-*.md, fix the acceptance criteria, then /exit
+
+# 6. One worktree + branch per ticket, then ship it
+ls specs/TASK-001-*                         # note the exact file name
+npm run factory:wt -- new TASK-001
+cd ../<your-repo>-worktrees/task-001
+claude "/ship-ticket specs/TASK-001-<slug>.md"   # planner -> test-writer -> builder -> reviewer -> PR
+
+# 7. Inspect, then review and merge the PR on GitHub (run inside the worktree)
+npm run factory:trace
+cat .factory/runs/latest-verify.log         # must show exit: 0
+```
+
+Several tickets at once: `/parallel-tickets TASK-002 TASK-003`. Turn on "Automatically delete head
+branches" in the repo settings so stacked PRs retarget to `main` after each merge. A worked example
+built this way: [fde_tracking](https://github.com/majidraza1228/fde_tracking).
+
 ## API
 
 | Method | Path | Notes |
