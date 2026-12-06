@@ -142,6 +142,11 @@ once the factory is in it (step A2/B2 done): open the session on `my-app` and us
 
 ---
 
+## Optional: approve from Slack and work remotely
+The factory asks as little as possible and can send its few questions and permission prompts to
+Slack, so you can approve from your phone. Setup takes about 10 minutes:
+[docs/SLACK-APPROVALS.md](SLACK-APPROVALS.md).
+
 ## Everyday loop after setup
 
 | Goal | Command (inside Claude, in the repo or worktree) |
