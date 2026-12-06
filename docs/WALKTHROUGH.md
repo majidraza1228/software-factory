@@ -374,7 +374,7 @@ commit-msg: subject must start with 'TASK-NNN:' (or factory:/chore:/docs:/fix:).
 
 $ git commit -m "TASK-002: Task priorities"
 pre-commit: secret scan
-Secret scan passed (3 files).
+Secret scan passed (4 files).
 pre-commit: lint + typecheck + tests
       Tests  43 passed (43)
 ```
