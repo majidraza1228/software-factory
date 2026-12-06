@@ -13,24 +13,37 @@ The files to copy come from the software-factory repo, called FACTORY below:
 - Otherwise clone `https://github.com/majidraza1228/software-factory` into `~/factory/software-factory`.
 Read `PLAYBOOK.md` from FACTORY, and clone the target next to FACTORY (in `~/factory/`).
 
-## Step 1: ask where to build (always first, before any other change)
-Apart from locating FACTORY, do not copy, create or clone anything until the user has answered. Ask, in one message:
+## How to ask (minimum questions, remote-friendly)
+- Ask only what you cannot find out yourself. Infer everything else and state it as an assumption.
+- **Checkpoint rule:** whenever this command says CHECKPOINT, first run
+  `node .claude/hooks/slack-ask.mjs "<one-paragraph summary + question>"` if that file exists, with the Bash tool timeout set to 600000 ms (it waits up to 9 minutes).
+  `APPROVED` means go on; `DENIED: <reason>` means apply the reason and ask again once;
+  `TIMEOUT` or `NOT_CONFIGURED` (or no such file) means ask the same question in the session.
+- When the whole run finishes, or stops on a blocker, run
+  `node .claude/hooks/slack-notify.mjs "<one-line outcome + link>"` if that file exists.
 
-1. **Which git repository should the factory build in?** A URL such as
-   `https://github.com/<owner>/<repo>`. If they want a new one, ask them to create it empty
-   (no README, license or .gitignore) at https://github.com/new and paste the URL.
-2. **What will it build?** One sentence, plus the stack if they have a preference.
-3. **Default branch** (assume `main` if they don't say).
+## Step 1: ask where to build (the only up-front question)
+Apart from locating FACTORY, do not copy, create or clone anything until the user has answered.
 
-If `$ARGUMENTS` already holds a URL, still show it back and ask the user to confirm it is the right
-repo before continuing. Never pick or invent a repo name, and never fall back to the current repo or to FACTORY itself.
+If `$ARGUMENTS` holds a repo URL **and** a description of what to build, skip this question.
+Otherwise ask once, in one message, for only the missing parts:
+1. **Repo URL** (for example `https://github.com/<owner>/<repo>`). For a new project, ask them to
+   create it empty at https://github.com/new and paste the URL.
+2. **What it should build**, in one sentence.
 
-## Step 2: confirm access and state
-- `git ls-remote <url>` must succeed. If it fails, stop and tell the user what access is missing.
-- Clone it next to FACTORY. Report whether it is **empty** or **existing** (has commits), and for an
-  existing repo, what its single lint + types + tests command is (PLAYBOOK Day 0). If there is none,
-  creating it is the first change.
-- Repeat back: repo URL, empty or existing, default branch, stack, verify command. Wait for "yes".
+Never pick or invent a repo name, and never fall back to the current repo or to FACTORY itself.
+Do not ask for the branch, stack or verify command: infer them in Step 2.
+
+## Step 2: check the repo and decide the rest yourself
+- `git ls-remote <url>` must succeed; if not, stop and say what access is missing.
+- Default branch: from `git ls-remote --symref <url> HEAD` (empty repo: `main`).
+- Clone it next to FACTORY. **Empty repo:** pick the simplest stack that fits the one-sentence goal
+  (static web UI: Vite + React + TypeScript; HTTP API: Fastify + TypeScript; keep FACTORY's Vitest,
+  ESLint and coverage gates) and write it down as an assumption. **Existing repo:** detect the stack
+  and its lint + types + tests command (PLAYBOOK Day 0); if none exists, creating it is the first change.
+- **Empty repo:** continue without waiting; list your assumptions in the final report.
+- **Existing repo with code:** CHECKPOINT once: "Install the factory in <repo> (stack X, verify
+  command Y) as a factory/bootstrap PR?"
 
 ## Step 3: copy and adapt the skeleton (PLAYBOOK "Day 1 morning")
 Copy the files in the PLAYBOOK table from FACTORY and adapt commands, paths, protected files and quality configs
@@ -45,7 +58,11 @@ Run each blocked action from the PLAYBOOK against the copied hooks and record th
 - **Existing repo:** never push to its default branch. Push `factory/bootstrap` and open a PR.
 
 ## Step 6: first tickets
-Ask the user for the first backlog item (or propose two or three), write specs with `/new-spec`, and
-run `/ship-ticket` for each inside the target repo.
+Propose two or three first tickets from the one-sentence goal. CHECKPOINT once with the list
+("Build these first: 1) ... 2) ... 3) ...?"). Then write the approved ones with `/new-spec` and run
+`/ship-ticket` for each inside the target repo, without further questions unless a stage blocks.
 
-Report: target repo, branch or PR, gate results, and the specs written.
+If FACTORY has the Slack hooks installed (`.claude/hooks/slack-*.mjs`), they are copied with the other
+hooks; tell the user to set the `FACTORY_SLACK_*` variables (`docs/SLACK-APPROVALS.md`).
+
+Report: target repo, branch or PR, assumptions you made, gate results, specs written, PR links.

@@ -19,6 +19,7 @@ deterministic gates before a human ever reviews a PR.
 
 ## Beginner quick start: build a new project with the factory
 > **Full guide for the CLI and the Claude desktop app, with troubleshooting:** [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md)
+> **Approve from Slack and work remotely:** [docs/SLACK-APPROVALS.md](docs/SLACK-APPROVALS.md)
 
 New to Claude Code? Follow these in order. Lines starting with `$` go in your **terminal**. Lines
 starting with `/` go **inside Claude** (after you run `claude`), never in the terminal.
