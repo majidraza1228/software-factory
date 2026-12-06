@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyReply } from "fastify";
 import type { ZodError } from "zod";
-import { createTaskInput, updateTaskInput } from "./schema.js";
+import { createTaskInput, listTasksQuery, updateTaskInput } from "./schema.js";
 import type { TaskStore } from "./store.js";
 
 interface IdParams {
@@ -16,7 +16,13 @@ function notFound(reply: FastifyReply): FastifyReply {
 }
 
 export function registerTaskRoutes(app: FastifyInstance, store: TaskStore): void {
-  app.get("/tasks", () => ({ data: store.list() }));
+  app.get("/tasks", (request, reply) => {
+    const parsed = listTasksQuery.safeParse(request.query);
+    if (!parsed.success) return validationError(reply, parsed.error);
+    const { limit, offset } = parsed.data;
+    const { data, total } = store.query(parsed.data);
+    return { data, meta: { total, limit, offset } };
+  });
 
   app.post("/tasks", (request, reply) => {
     const parsed = createTaskInput.safeParse(request.body);

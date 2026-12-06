@@ -1,7 +1,7 @@
 ---
 id: TASK-001
 title: Filter, sort and paginate the task list
-status: in_progress
+status: in_review
 owner: majidraza1228
 ---
 
@@ -19,19 +19,19 @@ unbounded payloads. We need server-side filtering, sorting and pagination before
   any change to other endpoints.
 
 ## Acceptance criteria
-- [ ] AC1: Given tasks in several statuses, when I call `GET /tasks?status=todo`, then only `todo`
+- [x] AC1: Given tasks in several statuses, when I call `GET /tasks?status=todo`, then only `todo`
       tasks are returned. Multiple values are comma-separated: `status=todo,in_progress`.
-- [ ] AC2: When I call `GET /tasks?q=report`, then only tasks whose title contains "report",
+- [x] AC2: When I call `GET /tasks?q=report`, then only tasks whose title contains "report",
       case-insensitive, are returned.
-- [ ] AC3: `sort` accepts `createdAt` (default, oldest first) or `-createdAt` (newest first), and
+- [x] AC3: `sort` accepts `createdAt` (default, oldest first) or `-createdAt` (newest first), and
       `title` / `-title` (alphabetical, case-insensitive).
-- [ ] AC4: `limit` (default 20, min 1, max 100) and `offset` (default 0, min 0) page the results
+- [x] AC4: `limit` (default 20, min 1, max 100) and `offset` (default 0, min 0) page the results
       after filtering and sorting.
-- [ ] AC5: The response is `{ data: Task[], meta: { total, limit, offset } }`, where `total` is the
+- [x] AC5: The response is `{ data: Task[], meta: { total, limit, offset } }`, where `total` is the
       count after filtering and before paging.
-- [ ] AC6: Invalid values (unknown status, unknown sort, limit 0 or 101, negative offset,
+- [x] AC6: Invalid values (unknown status, unknown sort, limit 0 or 101, negative offset,
       non-numeric limit) return 400 `{ error: "ValidationError", issues }`.
-- [ ] AC7: Calling `GET /tasks` with no parameters still returns all tasks (up to 20) oldest first,
+- [x] AC7: Calling `GET /tasks` with no parameters still returns all tasks (up to 20) oldest first,
       so existing clients keep working.
 
 ## API / interface changes
@@ -94,4 +94,19 @@ Non-breaking: `data` keeps its shape; `meta` is additive. Default page size is n
 - No new dependencies; no changes to other endpoints.
 
 ## Review notes
-_Filled in by the `reviewer` agent._
+**Verdict:** APPROVE
+
+Reviewed `git diff main` (commit 7c0a345 plus the uncommitted implementation). I ran `npm run verify` myself: lint and typecheck pass, 48/48 tests pass, and coverage is 100% statements, branches, functions and lines.
+
+Findings:
+- PASS AC1: `src/tasks/schema.ts:35-44` splits, trims and drops empty parts, then pipes into `z.array(taskStatus).min(1)`. `src/tasks/store.ts:42-45` filters with a Set. Tests: `test/tasks.test.ts` "AC1: filters by a single status" and "AC1: filters by comma-separated statuses".
+- PASS AC2: `store.ts:46-49` matches lowercase substrings, and an empty `q` means no filter. Tests: "AC2: filters by case-insensitive title substring (q)" and "AC2: treats an empty q as no filter".
+- PASS AC3: `schema.ts:30`, and the `comparators` map in `store.ts:4-12`. The `createdAt` sort keeps the `list()` order. The other sorts are stable and run on a copy, so the store is not changed. Tests: "AC3: sorts by -createdAt", "AC3: sorts by explicit createdAt", "AC3: sorts by title and -title case-insensitively". The title tests check that "apple" < "banana" < "Banana split" < "Cherry".
+- PASS AC4: `schema.ts:47-48` sets the defaults and bounds. `store.ts:52` pages after filtering and sorting. Tests: "AC4: pages with limit and offset after filtering and sorting", "AC4: defaults limit to 20 and offset to 0", "AC4: accepts limit=100 and limit=1 boundaries", "AC4: returns an empty page when offset is beyond total" (200 with `data: []`).
+- PASS AC5: `routes.ts:19-25` returns `{ data, meta: { total, limit, offset } }`. `total` is the filtered length before paging. The test "AC5: returns meta.total as the filtered count before paging" also checks the top-level keys and the Task key set.
+- PASS AC6: errors go through the existing `validationError` helper, so the error shape matches the convention. The test "AC6: rejects invalid query values" uses `it.each` over 9 cases and covers every case the spec lists, plus `limit=` and `limit=1.5`. I also probed by hand: repeated keys (`status=a&status=b`, `q=a&q=b`), `status=`, `sort=`, `limit=%20` and `offset=1e400` all return 400 with the right shape and nothing crashes.
+- PASS AC7: the existing test "lists tasks in creation order" is unchanged. The new tests "AC7: with no params returns the first 20 oldest-first..." and "AC7: ignores unknown query parameters" show the schema ignores unknown keys. The backward-compatibility claim holds: `data` keeps its shape and `meta` is only added beside it.
+- PASS Scope: only `src/tasks/{schema,store,routes}.ts`, `test/tasks.test.ts` and this spec changed. No other endpoints changed, and no cursor paging, date filters, full-text search or persistence changes were added. There are no new dependencies, and `list()` is unchanged.
+- PASS No weakening: there are no changes to tsconfig, the eslint or vitest config, coverage thresholds or `package.json`. The `GET /tasks` `beforeEach` now uses an injected advancing clock. That makes the ordering deterministic and does not weaken any assertion.
+- Non-blocking (optional follow-up, not required for this ticket): `z.coerce.number()` accepts some loose numeric forms. `offset=` and `offset=%20` quietly become 0 and return 200, while `limit=` returns 400 only because 0 is below the minimum. `limit=0x10` and `limit=1e2` are accepted as 16 and 100. The spec allows this, but a stricter `z.string().regex(/^\d+$/)` step before coercion would make the query surface tighter.
+- Non-blocking: `status=` (empty) returns 400 rather than meaning "no filter", while `q=` does mean no filter. This is consistent with the plan, but the API docs could mention it.
