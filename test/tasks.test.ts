@@ -213,7 +213,7 @@ describe("GET /tasks", () => {
     const first = body.data[0];
     expect(first).toMatchObject({ title: "a", description: "", status: "todo" });
     expect(Object.keys(first ?? {}).sort()).toEqual(
-      ["createdAt", "description", "id", "status", "title", "updatedAt"],
+      ["createdAt", "description", "dueDate", "id", "overdue", "status", "title", "updatedAt"],
     );
   });
 
