@@ -9,31 +9,40 @@ deterministic gates before a human ever reviews a PR.
                                    │  /ship-ticket
                                    ▼
    ┌──────────┐   ┌─────────────┐   ┌─────────────┐   ┌──────────┐
-   │ planner  │──▶│ test-writer │──▶│ implementer │──▶│ reviewer │──▶ PR
-   │ (plan)   │   │ (red tests) │   │ (green)     │   │ (verdict)│
+   │ planner  │──▶│ test-writer │──▶│ builder     │──▶│ reviewer │──▶ PR
+   │plan+dsgn │   │ (red tests) │   │ (green)     │   │ (verdict)│
    └──────────┘   └─────────────┘   └─────────────┘   └──────────┘
         every edit ─▶ PreToolUse guard ─▶ PostToolUse lint+typecheck
         end of turn ─▶ Stop hook: npm run verify must pass
         PR ─────────▶ CI: same verify + "spec approved" check
 ```
 
-## The four pillars
+## What's in the factory
 
-| Pillar | Where | What it does |
+| Capability | Where | What it does |
 | --- | --- | --- |
-| Structured specs | `specs/_template.md`, `specs/TASK-*.md` | Problem, scope in/out, testable acceptance criteria, plan, review notes |
-| Persistent project context | `CLAUDE.md`, `SessionStart` hook | Commands, layout, conventions, workflow; live branch + spec status on every session start |
-| Isolated sub-agents | `.claude/agents/*.md` | `planner`, `test-writer`, `implementer`, `reviewer`, each with its own context window and least-privilege tools |
-| Deterministic verification | `.claude/hooks/*.mjs`, `.github/workflows/ci.yml` | Block protected-file edits, skipped tests, and dangerous commands; lint+typecheck after each edit; full verify before Claude can stop; same checks in CI |
+| Pipeline stage map | [`docs/sdlc-pipeline.md`](docs/sdlc-pipeline.md) | Plan, Design, Build, Test, PR as one workflow, with exit criteria per stage |
+| Hierarchical memory | `CLAUDE.md`, `src/CLAUDE.md`, `test/CLAUDE.md`, `specs/CLAUDE.md` | Repo-wide conventions plus per-directory rules agents load automatically |
+| Agent-readable specs | `specs/_template.md`, `specs/TASK-*.md` | Scope in/out, Given/When/Then ACs, Design, Plan, Review notes |
+| Stage sub-agents | `.claude/agents/` | `planner`, `test-writer`, `builder`, `reviewer`, each with fresh context and scoped tools |
+| Skills | `.claude/skills/` | `pr-review` (read-only), `write-spec`, `db-migration`, each with `allowed-tools` |
+| Slash commands | `.claude/commands/` | `/new-spec`, `/ship-ticket`, `/parallel-tickets`, `/review-pr` |
+| Parallel worktrees | `scripts/factory/worktree.mjs`, `parallel.sh` | One worktree + branch per ticket; several headless runs at once, `main` untouched |
+| Claude Code hooks | `.claude/hooks/`, `.claude/settings.json` | Guard (protected files, secrets, dangerous shell), lint+tsc per edit, verify before stop, traces |
+| Git hooks | `.githooks/pre-commit`, `commit-msg` | Secret scan + lint + types + tests on every commit; ticket-id commit subjects |
+| CI | `.github/workflows/ci.yml` | Same verify + secret scan, and "src changed => approved spec" check |
+| Traces | `.factory/traces/`, `.factory/runs/`, `npm run factory:trace` | What every agent did, what was blocked, full verify output |
+| Rollout | [`PLAYBOOK.md`](PLAYBOOK.md) | Step-by-step to install this in another repo |
 
-## Hooks (in `.claude/settings.json`)
+## Hooks
 
 | Event | Hook | Blocks when |
 | --- | --- | --- |
-| `SessionStart` | `session-context.mjs` | never; injects branch, uncommitted count, spec statuses |
-| `PreToolUse` (Edit/Write/Bash) | `guard.mjs` | editing `.env*`, lockfile, hooks, settings, CI, or quality configs; adding `.skip`/`.only`; `--no-verify`, force push, `rm -rf`, `reset --hard` |
+| `SessionStart` | `session-context.mjs` | never; injects branch, uncommitted count, worktrees, spec statuses |
+| `PreToolUse` (Edit/Write/Bash) | `guard.mjs` | protected or quality-config edits; secrets in content or commands; `.skip`/`.only`; `--no-verify`, force push, push to main, `rm -rf`, `reset --hard`, reading `.env`, `printenv` |
 | `PostToolUse` (Edit/Write) | `check-edit.mjs` | ESLint or `tsc` fails after a `.ts` edit (errors are fed back to Claude) |
-| `Stop` | `verify-on-stop.mjs` | `npm run verify` (lint, types, tests, coverage >= 90%) fails while there are code changes |
+| `PostToolUse` (*) / `SubagentStop` | `trace.mjs` | never; records every tool call and sub-agent completion |
+| `Stop` | `verify-on-stop.mjs` | `npm run verify` fails while there are code changes; saves the log either way |
 
 `test/hooks.test.ts` keeps the guardrails themselves under test.
 
@@ -50,12 +59,15 @@ In Claude Code, from the repo root:
 ```
 /new-spec Add task priorities with a priority sort
 /ship-ticket specs/TASK-001-filter-and-paginate-tasks.md
+/parallel-tickets TASK-002 TASK-003
+/review-pr
 ```
 
 Headless (for CI or a cron "factory worker"):
 
 ```bash
-claude -p "/ship-ticket specs/TASK-002-....md" --permission-mode acceptEdits
+npm run factory:parallel -- TASK-002 TASK-003   # one worktree + headless claude per ticket
+npm run factory:trace                           # inspect what happened
 ```
 
 ## API

@@ -25,8 +25,12 @@ Request/response shapes, new fields, error cases. Mark breaking changes.
 ## Non-functional
 Performance, security, backward compatibility, new dependencies (with justification).
 
+## Design
+_Filled in by the `planner` agent (Design stage): data model and type changes, API contract,
+validation rules, error cases, and alternatives considered._
+
 ## Implementation plan
-_Filled in by the `planner` agent. Files to touch, steps, risks._
+_Filled in by the `planner` agent (Plan stage): files to touch, ordered steps, AC-to-test map, risks._
 
 ## Review notes
 _Filled in by the `reviewer` agent: verdict and findings._

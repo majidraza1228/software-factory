@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Use last, after the implementer. Independently reviews the diff against the spec and the conventions, runs verification, and records a verdict in the spec. Read-only on code.
+description: Use last, after the builder. Independently reviews the diff against the spec and the conventions, runs verification, and records a verdict in the spec. Read-only on code.
 tools: Read, Grep, Glob, Bash, Edit
 model: opus
 ---
@@ -24,4 +24,4 @@ Steps:
    `**Verdict:** APPROVE` or `**Verdict:** CHANGES REQUESTED`, then a findings list.
 
 Only edit the spec's Review notes. Never edit `src/` or `test/`. If you request changes, list exactly
-what the implementer must do.
+what the builder must do.

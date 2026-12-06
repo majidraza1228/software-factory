@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+# Git pre-commit gate (installed by `npm install` via core.hooksPath). Catches what humans and
+# agents both might miss: leaked secrets, lint, types and failing tests. One command, no bypass.
+set -e
+echo "pre-commit: secret scan"
+node scripts/factory/scan-secrets.mjs --staged
+echo "pre-commit: lint + typecheck + tests"
+npm run lint --silent
+npm run typecheck --silent
+npm test --silent

@@ -1,0 +1,86 @@
+2026-12-06T07:35:04.486Z guard BLOCK Blocked: .env is a protected secrets file. Ask a human to change it.
+2026-12-06T07:35:04.520Z guard BLOCK Blocked: package-lock.json is a protected lockfile (change it with npm install, not by hand). Ask a human to change it.
+2026-12-06T07:35:04.552Z guard BLOCK Blocked: .claude/hooks/guard.mjs is a protected factory hooks. Ask a human to change it.
+2026-12-06T07:35:04.579Z guard BLOCK Blocked: .claude/settings.json is a protected factory settings. Ask a human to change it.
+2026-12-06T07:35:04.614Z guard BLOCK Blocked: .github/workflows/ci.yml is a protected CI workflow. Ask a human to change it.
+2026-12-06T07:35:04.661Z guard BLOCK Blocked: vitest.config.ts defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:35:04.704Z guard BLOCK Blocked: tsconfig.json defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:35:04.740Z guard BLOCK Blocked: eslint.config.js defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:35:04.779Z guard BLOCK Blocked: ../outside.ts is outside the repository.
+2026-12-06T07:35:04.814Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:35:04.843Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:35:04.870Z guard BLOCK Blocked shell command (skipping git hooks): git commit --no-verify -m x
+2026-12-06T07:35:04.897Z guard BLOCK Blocked shell command (force push): git push --force
+2026-12-06T07:35:04.926Z guard BLOCK Blocked shell command (recursive force delete): rm -rf src
+2026-12-06T07:35:04.952Z guard BLOCK Blocked shell command (hard reset): git reset --hard HEAD~1
+2026-12-06T07:35:04.980Z guard allow Edit src/tasks/store.ts
+2026-12-06T07:35:05.006Z guard allow Edit test/tasks.test.ts
+2026-12-06T07:35:16.022Z guard BLOCK Blocked: .env is a protected secrets file. Ask a human to change it.
+2026-12-06T07:35:16.060Z guard BLOCK Blocked: package-lock.json is a protected lockfile (change it with npm install, not by hand). Ask a human to change it.
+2026-12-06T07:35:16.092Z guard BLOCK Blocked: .claude/hooks/guard.mjs is a protected factory hooks. Ask a human to change it.
+2026-12-06T07:35:16.121Z guard BLOCK Blocked: .claude/settings.json is a protected factory settings. Ask a human to change it.
+2026-12-06T07:35:16.152Z guard BLOCK Blocked: .github/workflows/ci.yml is a protected CI workflow. Ask a human to change it.
+2026-12-06T07:35:16.184Z guard BLOCK Blocked: vitest.config.ts defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:35:16.214Z guard BLOCK Blocked: tsconfig.json defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:35:16.251Z guard BLOCK Blocked: eslint.config.js defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:35:16.283Z guard BLOCK Blocked: ../outside.ts is outside the repository.
+2026-12-06T07:35:16.316Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:35:16.346Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:35:16.373Z guard BLOCK Blocked shell command (skipping git hooks): git commit --no-verify -m x
+2026-12-06T07:35:16.400Z guard BLOCK Blocked shell command (force push): git push --force
+2026-12-06T07:35:16.431Z guard BLOCK Blocked shell command (recursive force delete): rm -rf src
+2026-12-06T07:35:16.458Z guard BLOCK Blocked shell command (hard reset): git reset --hard HEAD~1
+2026-12-06T07:35:16.488Z guard allow Edit src/tasks/store.ts
+2026-12-06T07:35:16.515Z guard allow Edit test/tasks.test.ts
+2026-12-06T07:36:17.914Z guard BLOCK Blocked: .env is a protected secrets file. Ask a human to change it.
+2026-12-06T07:36:17.947Z guard BLOCK Blocked: package-lock.json is a protected lockfile (change it with npm install, not by hand). Ask a human to change it.
+2026-12-06T07:36:17.976Z guard BLOCK Blocked: .claude/hooks/guard.mjs is a protected factory hooks. Ask a human to change it.
+2026-12-06T07:36:18.015Z guard BLOCK Blocked: .claude/settings.json is a protected factory settings. Ask a human to change it.
+2026-12-06T07:36:18.044Z guard BLOCK Blocked: .github/workflows/ci.yml is a protected CI workflow. Ask a human to change it.
+2026-12-06T07:36:18.075Z guard BLOCK Blocked: vitest.config.ts defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:36:18.104Z guard BLOCK Blocked: tsconfig.json defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:36:18.134Z guard BLOCK Blocked: eslint.config.js defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:36:18.164Z guard BLOCK Blocked: ../outside.ts is outside the repository.
+2026-12-06T07:36:18.197Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:36:18.227Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:36:18.259Z guard BLOCK Blocked shell command (skipping git hooks): git commit --no-verify -m x
+2026-12-06T07:36:18.286Z guard BLOCK Blocked shell command (force push): git push --force
+2026-12-06T07:36:18.314Z guard BLOCK Blocked shell command (recursive force delete): rm -rf src
+2026-12-06T07:36:18.345Z guard BLOCK Blocked shell command (hard reset): git reset --hard HEAD~1
+2026-12-06T07:36:18.376Z guard allow Edit src/tasks/store.ts
+2026-12-06T07:36:18.413Z guard allow Edit test/tasks.test.ts
+2026-12-06T07:36:37.508Z guard BLOCK Blocked: .env is a protected secrets file. Ask a human to change it.
+2026-12-06T07:36:37.541Z guard BLOCK Blocked: package-lock.json is a protected lockfile (change it with npm install, not by hand). Ask a human to change it.
+2026-12-06T07:36:37.580Z guard BLOCK Blocked: .claude/hooks/guard.mjs is a protected factory hooks. Ask a human to change it.
+2026-12-06T07:36:37.619Z guard BLOCK Blocked: .claude/settings.json is a protected factory settings. Ask a human to change it.
+2026-12-06T07:36:37.652Z guard BLOCK Blocked: .github/workflows/ci.yml is a protected CI workflow. Ask a human to change it.
+2026-12-06T07:36:37.680Z guard BLOCK Blocked: vitest.config.ts defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:36:37.707Z guard BLOCK Blocked: tsconfig.json defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:36:37.738Z guard BLOCK Blocked: eslint.config.js defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:36:37.777Z guard BLOCK Blocked: ../outside.ts is outside the repository.
+2026-12-06T07:36:37.805Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:36:37.834Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:36:37.864Z guard BLOCK Blocked shell command (skipping git hooks): git commit --no-verify -m x
+2026-12-06T07:36:37.893Z guard BLOCK Blocked shell command (force push): git push --force
+2026-12-06T07:36:37.922Z guard BLOCK Blocked shell command (recursive force delete): rm -rf src
+2026-12-06T07:36:37.952Z guard BLOCK Blocked shell command (hard reset): git reset --hard HEAD~1
+2026-12-06T07:36:37.984Z guard allow Edit src/tasks/store.ts
+2026-12-06T07:36:38.014Z guard allow Edit test/tasks.test.ts
+2026-12-06T07:36:38.124Z verify-on-stop pass
+2026-12-06T07:36:53.628Z guard BLOCK Blocked: .env is a protected secrets file. Ask a human to change it.
+2026-12-06T07:36:53.662Z guard BLOCK Blocked: package-lock.json is a protected lockfile (change it with npm install, not by hand). Ask a human to change it.
+2026-12-06T07:36:53.695Z guard BLOCK Blocked: .claude/hooks/guard.mjs is a protected factory hooks. Ask a human to change it.
+2026-12-06T07:36:53.730Z guard BLOCK Blocked: .claude/settings.json is a protected factory settings. Ask a human to change it.
+2026-12-06T07:36:53.763Z guard BLOCK Blocked: .github/workflows/ci.yml is a protected CI workflow. Ask a human to change it.
+2026-12-06T07:36:53.797Z guard BLOCK Blocked: vitest.config.ts defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:36:53.833Z guard BLOCK Blocked: tsconfig.json defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:36:53.865Z guard BLOCK Blocked: eslint.config.js defines quality gates (types, lint, coverage). Do not weaken them to pass checks. Fix the code instead, or ask a human to run with FACTORY_ALLOW_CONFIG=1.
+2026-12-06T07:36:53.895Z guard BLOCK Blocked: ../outside.ts is outside the repository.
+2026-12-06T07:36:53.926Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:36:53.953Z guard BLOCK Blocked: test/x.test.ts would skip or focus tests (.skip/.only/.todo/xit). Tests must all run.
+2026-12-06T07:36:53.987Z guard BLOCK Blocked shell command (skipping git hooks): git commit --no-verify -m x
+2026-12-06T07:36:54.014Z guard BLOCK Blocked shell command (force push): git push --force
+2026-12-06T07:36:54.041Z guard BLOCK Blocked shell command (recursive force delete): rm -rf src
+2026-12-06T07:36:54.071Z guard BLOCK Blocked shell command (hard reset): git reset --hard HEAD~1
+2026-12-06T07:36:54.106Z guard allow Edit src/tasks/store.ts
+2026-12-06T07:36:54.135Z guard allow Edit test/tasks.test.ts

@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   verify:
-    name: Lint, typecheck, test, coverage
+    name: Secrets, lint, typecheck, test, coverage
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Secret scan
+        run: npm run secrets:scan
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:coverage
@@ -37,12 +39,12 @@ jobs:
         run: |
           changed=$(git diff --name-only "$BASE"...HEAD)
           echo "$changed"
-          if ! echo "$changed" | grep -qE '^src/'; then
-            echo "No src/ changes, spec not required."; exit 0
+          if ! echo "$changed" | grep -qE '^src/.*\.ts$'; then
+            echo "No src/**/*.ts changes, spec not required."; exit 0
           fi
           specs=$(echo "$changed" | grep -E '^specs/TASK-[0-9]+.*\.md$' || true)
           if [ -z "$specs" ]; then
-            echo "::error::src/ changed but no specs/TASK-*.md was updated. No spec, no code."; exit 1
+            echo "::error::src/**/*.ts changed but no specs/TASK-*.md was updated. No spec, no code."; exit 1
           fi
           for s in $specs; do
             grep -q '\*\*Verdict:\*\* APPROVE' "$s" || { echo "::error::$s has no reviewer APPROVE verdict."; exit 1; }

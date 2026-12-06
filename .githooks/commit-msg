@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Commit subjects must reference a ticket (TASK-123: ...) or a factory/chore/docs change.
+subject="$(head -n1 "$1")"
+if ! echo "$subject" | grep -qE '^(TASK-[0-9]+|factory|chore|docs|fix|Merge)[: ]'; then
+  echo "commit-msg: subject must start with 'TASK-NNN:' (or factory:/chore:/docs:/fix:). Got: $subject" >&2
+  exit 1
+fi

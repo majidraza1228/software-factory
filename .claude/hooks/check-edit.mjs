@@ -20,7 +20,7 @@ const tsc = run("npx", ["--no-install", "tsc", "--noEmit", "--pretty", "false"])
 if (tsc.status !== 0) problems.push(`TypeScript errors:\n${tsc.stdout}${tsc.stderr}`);
 
 if (problems.length > 0) {
-  block("check-edit", `Verification failed after editing ${path}. Fix before continuing.\n\n${problems.join("\n\n").slice(0, 6000)}`);
+  block("check-edit", `Verification failed after editing ${path}. Fix before continuing.\n\n${problems.join("\n\n").slice(0, 6000)}`, { path });
 }
-log("check-edit", `pass ${path}`);
+log("check-edit", "pass", { path });
 process.exit(0);
