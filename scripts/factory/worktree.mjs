@@ -4,7 +4,7 @@
 //   npm run factory:wt -- list
 //   npm run factory:wt -- remove TASK-002
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 
 const run = (cmd, args, opts = {}) => {
@@ -35,6 +35,13 @@ if (cmd === "new" && task) {
   }
   run("git", ["fetch", "origin", "--quiet"]);
   run("git", ["worktree", "add", "-b", branch, dir, base]);
+  // The spec may exist only in this checkout (e.g. fresh from /new-spec). Carry it into the worktree
+  // so the ticket branch commits it, instead of failing later in /ship-ticket.
+  const specPath = join("specs", spec);
+  if (!existsSync(join(dir, specPath))) {
+    copyFileSync(join(repoRoot, specPath), join(dir, specPath));
+    console.log(`Note: ${specPath} is not on ${base}; copied it into the worktree. Commit it with the ticket.`);
+  }
   run("npm", ["ci", "--silent", "--no-audit", "--no-fund"], { cwd: dir });
   console.log(`\nWorktree ready:\n  dir:    ${dir}\n  branch: ${branch}\n  spec:   specs/${spec}`);
   console.log(`Run: (cd ${dir} && claude "/ship-ticket specs/${spec}")`);
