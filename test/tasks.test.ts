@@ -3,6 +3,7 @@ import type { FastifyInstance } from "fastify";
 import { buildApp } from "../src/app.js";
 import type { Task, TaskStatus } from "../src/tasks/schema.js";
 import { TaskStore } from "../src/tasks/store.js";
+import { TASK_KEYS } from "./task-shape.js";
 
 let app: FastifyInstance;
 
@@ -212,9 +213,7 @@ describe("GET /tasks", () => {
     expect(body.meta).toEqual({ total: 3, limit: 2, offset: 0 });
     const first = body.data[0];
     expect(first).toMatchObject({ title: "a", description: "", status: "todo" });
-    expect(Object.keys(first ?? {}).sort()).toEqual(
-      ["createdAt", "description", "dueDate", "id", "overdue", "status", "title", "updatedAt"],
-    );
+    expect(Object.keys(first ?? {}).sort()).toEqual(TASK_KEYS);
   });
 
   it.each([
@@ -307,7 +306,6 @@ describe("DELETE /tasks/:id", () => {
 // TASK-002: task priorities. Typed locally so these tests compile before `Task` gains `priority`.
 type PrioritizedTask = Task & { priority: string };
 
-const TASK_KEYS = ["createdAt", "description", "id", "priority", "status", "title", "updatedAt"];
 const INVALID_PRIORITIES: unknown[] = ["urgent", "HIGH", 1, null];
 
 describe("TASK-002: task priorities", () => {

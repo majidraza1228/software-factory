@@ -27,6 +27,7 @@ export class TaskStore {
       title: input.title,
       description: input.description ?? "",
       status: "todo",
+      priority: input.priority ?? "medium",
       dueDate: input.dueDate ?? null,
       createdAt: timestamp,
       updatedAt: timestamp,
@@ -71,6 +72,7 @@ export class TaskStore {
       ...(input.title !== undefined && { title: input.title }),
       ...(input.description !== undefined && { description: input.description }),
       ...(input.status !== undefined && { status: input.status }),
+      ...(input.priority !== undefined && { priority: input.priority }),
       ...(input.dueDate !== undefined && { dueDate: input.dueDate }),
       updatedAt: this.now().toISOString(),
     };

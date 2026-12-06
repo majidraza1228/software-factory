@@ -52,3 +52,10 @@ Then `npm run factory:trace` should list those blocks.
 - No spec, no code. Scope "Out" is mandatory.
 - Agents never grade their own work: the gate is a command, the review is a separate agent with fresh context.
 - Humans own the guardrails: hooks, CI, quality configs and `scripts/factory/` are protected from agents.
+
+## Lesson learned: protect main
+In this repo, parallel tickets TASK-002 and TASK-003 both added a field in the same lines. A
+conflict was resolved in the GitHub web editor, TASK-002's lines were dropped, and the PR merged
+while CI was red. Turn on branch protection for `main` on day one: require the
+"Secrets, lint, typecheck, test, coverage" and "Spec linked and reviewed" checks to pass and the
+branch to be up to date before merging. Then the gates the agents obey bind humans too.
