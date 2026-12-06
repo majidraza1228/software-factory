@@ -7,9 +7,16 @@ pull request. At every step it shows two things side by side:
   AI assistant one prompt at a time.
 - **Software Factory**: what this repo does instead, the exact command you type, and what you see.
 
-You don't need to know Fastify, Zod or Claude Code internals to follow along. Every output shown
-below is copied from the real run that produced
-[PR #3](https://github.com/majidraza1228/software-factory/pull/3).
+You don't need to know Fastify, Zod or Claude Code internals to follow along.
+
+> **Where the outputs come from.** The ticket's own artifacts (spec, Design, plan, test names, red
+> and green test runs, the diff, the review and the verify result) are copied from the real run
+> that produced [PR #3](https://github.com/majidraza1228/software-factory/pull/3). In that run the
+> stage agents were launched outside Claude Code's hook runner, so the hooks did not fire
+> automatically. The same checks were run explicitly after each stage instead, and no JSONL hook
+> trace exists for it. The "blocked" examples in sections 7 and 9 were produced separately, by
+> feeding the same actions to this repo's real hooks. When you run `/ship-ticket` inside Claude
+> Code, the hooks fire on their own and write the trace.
 
 ---
 
@@ -277,7 +284,8 @@ smallest change. The real diff for TASK-002 is just 7 lines:
 
 This is the biggest difference from both traditional and ad-hoc work. The checks aren't advice the
 AI can ignore. They are **hooks**: programs that run automatically on every action and can
-**block** it. These are real outputs.
+**block** it. The outputs below are real hook output, produced by sending each action to the
+hooks in this repo (not captured from the PR #3 run, which ran its checks explicitly).
 
 **After every file edit**, `check-edit.mjs` runs lint and the type checker. Suppose the builder
 writes `priority: 5` before updating the type:
@@ -312,8 +320,13 @@ command:
 npm run verify     # secret scan + lint + typecheck + all tests + coverage >= 90%
 ```
 
-If it fails, the AI is **not allowed to finish its turn**. It gets the error and has to keep going.
-For TASK-002 it passed:
+If it fails, the AI's first attempt to finish is **blocked**: it gets the error and has to keep
+going. One limitation to know: to avoid an endless loop, Claude Code tells the hook when the AI is
+already continuing because of a block (`stop_hook_active`), and the hook then lets it stop
+without re-running verify. So the Stop gate forces at least one fix attempt but cannot by itself
+guarantee green. That's why it isn't the only gate: `/ship-ticket` must see `exit: 0` in
+`.factory/runs/latest-verify.log` before opening a PR, the git pre-commit hook re-runs the tests,
+and CI re-runs `verify` on every PR. For TASK-002, verify passed:
 
 ```
 Secret scan passed (51 files).
@@ -390,7 +403,9 @@ human reviewer needs:
 - acceptance criteria checklist
 - red -> green proof: `6 failed | 37 passed` -> `43 passed`
 - reviewer verdict and nits
-- trace summary (`npm run factory:trace`) showing every tool call and anything that was blocked
+- trace summary (`npm run factory:trace`) showing every tool call and anything that was blocked,
+  when the run happened inside Claude Code's hook runner. PR #3's run did not, so its PR carries
+  the red and green test logs instead of a trace.
 
 See it for real: [PR #3: TASK-002: Task priorities](https://github.com/majidraza1228/software-factory/pull/3).
 
