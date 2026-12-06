@@ -1,12 +1,17 @@
 import { spawnSync } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 // Guardrail regression tests: the factory's PreToolUse guard must keep blocking these.
+// The hook runs against a scratch project dir so these self-tests never pollute real traces.
+const scratchDir = mkdtempSync(join(tmpdir(), "factory-guard-"));
 function guard(payload: object): number | null {
   const res = spawnSync("node", [".claude/hooks/guard.mjs"], {
     input: JSON.stringify(payload),
     encoding: "utf8",
-    env: { ...process.env, CLAUDE_PROJECT_DIR: process.cwd(), FACTORY_ALLOW_CONFIG: "" },
+    env: { ...process.env, CLAUDE_PROJECT_DIR: scratchDir, FACTORY_ALLOW_CONFIG: "" },
   });
   return res.status;
 }
