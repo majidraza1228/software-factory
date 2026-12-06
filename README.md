@@ -26,13 +26,14 @@ deterministic gates before a human ever reviews a PR.
 | Agent-readable specs | `specs/_template.md`, `specs/TASK-*.md` | Scope in/out, Given/When/Then ACs, Design, Plan, Review notes |
 | Stage sub-agents | `.claude/agents/` | `planner`, `test-writer`, `builder`, `reviewer`, each with fresh context and scoped tools |
 | Skills | `.claude/skills/` | `pr-review` (read-only), `write-spec`, `db-migration`, each with `allowed-tools` |
-| Slash commands | `.claude/commands/` | `/new-spec`, `/ship-ticket`, `/parallel-tickets`, `/review-pr` |
+| Slash commands | `.claude/commands/` | `/new-factory`, `/new-spec`, `/ship-ticket`, `/parallel-tickets`, `/review-pr` |
 | Parallel worktrees | `scripts/factory/worktree.mjs`, `parallel.sh` | One worktree + branch per ticket; several headless runs at once, `main` untouched |
 | Claude Code hooks | `.claude/hooks/`, `.claude/settings.json` | Guard (protected files, secrets, dangerous shell), lint+tsc per edit, verify before stop, traces |
 | Git hooks | `.githooks/pre-commit`, `commit-msg` | Secret scan + lint + types + tests on every commit; ticket-id commit subjects |
 | CI | `.github/workflows/ci.yml` | Same verify + secret scan, and "src changed => approved spec" check |
 | Traces | `.factory/traces/`, `.factory/runs/`, `npm run factory:trace` | What every agent did, what was blocked, full verify output |
 | Rollout | [`PLAYBOOK.md`](PLAYBOOK.md) | Step-by-step to install this in another repo |
+| Bootstrap | `/new-factory [repo URL]` | Asks which git repo to build in first, confirms access, then follows the PLAYBOOK there |
 
 ## Hooks
 
