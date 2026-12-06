@@ -17,6 +17,63 @@ deterministic gates before a human ever reviews a PR.
         PR ─────────▶ CI: same verify + "spec approved" check
 ```
 
+## Beginner quick start: build a new project with the factory
+New to Claude Code? Follow these in order. Lines starting with `$` go in your **terminal**. Lines
+starting with `/` go **inside Claude** (after you run `claude`), never in the terminal.
+
+**1. Install the tools (once)**
+```bash
+$ node -v                                   # needs 20 or newer; get it from nodejs.org
+$ npm install -g @anthropic-ai/claude-code  # Claude Code CLI
+$ claude                                    # sign in, then type /exit
+$ gh auth login                             # GitHub CLI (cli.github.com), so Claude can push and open PRs
+```
+
+**2. Get the factory and make `/new-factory` work everywhere (once)**
+```bash
+$ mkdir -p ~/factory && cd ~/factory
+$ git clone https://github.com/majidraza1228/software-factory.git
+$ cd software-factory && npm install
+$ mkdir -p ~/.claude/commands && cp .claude/commands/new-factory.md ~/.claude/commands/
+```
+
+**3. Create an empty repo for your project** at https://github.com/new (no README, license or .gitignore).
+
+**4. Let the factory set it up**
+```bash
+$ cd ~/factory && claude
+/new-factory https://github.com/<you>/<your-repo>
+```
+Answer its questions (what you are building, which branch). It clones your repo to
+`~/factory/<your-repo>`, adds the factory, checks the safety hooks, and pushes. Type `/exit` when done.
+
+**5. Describe your first feature**
+```bash
+$ cd ~/factory/<your-repo> && npm install && claude
+/new-spec "what the feature should do, in one sentence"
+```
+Open the new file in `specs/` and check the acceptance criteria say what you want. Type `/exit`.
+
+**6. Let the factory build it**
+```bash
+$ ls specs/                                  # find the file name, e.g. TASK-001-login-page.md
+$ npm run factory:wt -- new TASK-001
+$ cd ../<your-repo>-worktrees/task-001
+$ claude "/ship-ticket specs/TASK-001-login-page.md"
+```
+Claude plans it, writes failing tests, writes the code until every check passes, has a separate
+reviewer approve it, and opens a pull request.
+
+**7. Review and merge**
+```bash
+$ npm run factory:trace                      # what the safety hooks saw and blocked
+```
+Open the pull request on GitHub, check CI is green, read the change, and merge. Repeat from step 5
+for the next feature.
+
+Stuck? "Unknown command" usually means you typed a `/` command in the terminal instead of inside
+Claude, or started Claude in a different folder. Restart Claude after pulling new commands.
+
 ## What's in the factory
 
 | Capability | Where | What it does |
@@ -72,6 +129,7 @@ npm run factory:trace                           # inspect what happened
 ```
 
 ## Put the factory in a new repo (Claude Code CLI, step by step)
+Same flow as the [beginner quick start](#beginner-quick-start-build-a-new-project-with-the-factory), condensed.
 
 ```bash
 # 1. One-time setup: Node 20+, git, Claude Code and the GitHub CLI
