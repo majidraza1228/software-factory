@@ -18,12 +18,14 @@ deterministic gates before a human ever reviews a PR.
 ```
 
 ## Beginner quick start: build a new project with the factory
+> **Full guide for the CLI and the Claude desktop app, with troubleshooting:** [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md)
+
 New to Claude Code? Follow these in order. Lines starting with `$` go in your **terminal**. Lines
 starting with `/` go **inside Claude** (after you run `claude`), never in the terminal.
 
 **1. Install the tools (once)**
 ```bash
-$ node -v                                   # needs 20 or newer; get it from nodejs.org
+$ node -v                                   # needs 20 or newer (conda users: run `conda deactivate` and `brew install node`)
 $ npm install -g @anthropic-ai/claude-code  # Claude Code CLI
 $ claude                                    # sign in, then type /exit
 $ gh auth login                             # GitHub CLI (cli.github.com), so Claude can push and open PRs
@@ -71,6 +73,7 @@ $ npm run factory:trace                      # what the safety hooks saw and blo
 Open the pull request on GitHub, check CI is green, read the change, and merge. Repeat from step 5
 for the next feature.
 
+Using the Claude desktop app instead of the terminal? See [Path B in the guide](docs/GETTING-STARTED.md#path-b-claude-desktop-app-code-tab).
 Stuck? "Unknown command" usually means you typed a `/` command in the terminal instead of inside
 Claude, or started Claude in a different folder. Restart Claude after pulling new commands.
 

@@ -3,6 +3,7 @@
 Target: a team can run a real ticket through the factory by the end of day one.
 
 ## Day 0: prerequisites (30 min)
+- **Follow [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md)** for machine setup (CLI or desktop app).
 - **Pick the target repo first.** Decide which git repository the factory will build in (an existing
   repo, or a new empty one created at github.com/new) before copying anything. In Claude Code,
   `/new-factory` asks for this repo URL before it does anything else and confirms access to it.
