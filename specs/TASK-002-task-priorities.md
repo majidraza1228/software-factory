@@ -147,3 +147,12 @@ passed (51 files), lint and typecheck clean, 43/43 tests passed, coverage 100% s
 - [nit] `specs/README.md:12` still lists TASK-002 as `ready`; the plan says each stage updates it. Set it to `in_review` (or `done` on merge).
 - [nit] The branch is one commit behind `factory/v2-sdlc-pipeline` (`7f1294d`, red-test log change); rebase before opening the PR.
 - [info] `npm run factory:trace` shows only guardrail blocks on `src/config.ts`, `.env` etc., none of which relate to this diff; edit checks 0 pass / 0 fail; verify gate pass.
+
+### Post-merge fix (after PR #4)
+A conflict resolution in "Merge branch 'main' into feat/task-003-due-dates-and-overdue" (4e0e747)
+kept TASK-003's lines in `src/tasks/schema.ts` and `src/tasks/store.ts` and dropped TASK-002's
+`priority`. PR #4 was merged with red CI, so `main` failed the TASK-002 tests (6 failures).
+The fix restores `taskPriority` on the schema, the `Task` type, `store.create` (default `medium`)
+and `store.update`, and moves the exact task key list into `test/task-shape.ts` so the next
+ticket that adds a field changes one place. AC1-AC5 pass again; `npm run verify`: 105/105, 100% coverage.
+**Verdict:** APPROVE (fix restores the approved behaviour; no new scope)

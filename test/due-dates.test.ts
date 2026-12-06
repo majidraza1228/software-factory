@@ -3,11 +3,11 @@ import type { FastifyInstance } from "fastify";
 import { buildApp } from "../src/app.js";
 import { TaskStore } from "../src/tasks/store.js";
 import type { Task } from "../src/tasks/schema.js";
+import { TASK_KEYS } from "./task-shape.js";
 
 /** Task as returned once TASK-003 lands (kept local so this file typechecks before the build). */
 type DueTask = Task & { dueDate: string | null; overdue: boolean };
 
-const TASK_KEYS = ["createdAt", "description", "dueDate", "id", "overdue", "status", "title", "updatedAt"];
 
 /** Settable clock: returns a fresh Date each call; `set` moves it to a new ISO instant. */
 function testClock(start: string): { now: () => Date; set: (iso: string) => void } {
@@ -76,6 +76,7 @@ describe("TASK-003: due dates and overdue flag", () => {
       title: "no deadline",
       description: "",
       status: "todo",
+      priority: "medium",
       dueDate: null,
       overdue: false,
       createdAt: "2026-12-06T12:00:00.000Z",
