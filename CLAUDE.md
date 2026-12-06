@@ -40,6 +40,7 @@ spec-driven "Software Factory". The app is deliberately small so the factory is 
 
 No spec, no code. Run one ticket with `/ship-ticket specs/<file>.md`; run several with
 `/parallel-tickets TASK-002 TASK-003` (one worktree each, never on `main`).
+To install the factory in another repo, run `/new-factory`: it asks which git repo to build in first.
 
 ## Guardrails (enforced by hooks; do not try to bypass)
 - Protected: `.env*`, lockfile, `.git/`, `.githooks/`, `.claude/hooks/`, `.claude/settings.json`,

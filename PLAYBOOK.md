@@ -3,6 +3,9 @@
 Target: a team can run a real ticket through the factory by the end of day one.
 
 ## Day 0: prerequisites (30 min)
+- **Pick the target repo first.** Decide which git repository the factory will build in (an existing
+  repo, or a new empty one created at github.com/new) before copying anything. In Claude Code,
+  `/new-factory` asks for this repo URL before it does anything else and confirms access to it.
 - Claude Code installed for everyone; repo has a single command that runs lint + types + tests.
   If it doesn't, creating that command **is** step one; the factory is only as good as its gate.
 - Agree on a ticket id format (here `TASK-NNN`) and a branch format (`feat/task-nnn-slug`).
