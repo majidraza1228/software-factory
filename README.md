@@ -81,4 +81,4 @@ npm run factory:trace                           # inspect what happened
 | PATCH | `/tasks/:id` | `{ title?, description?, status? }` |
 | DELETE | `/tasks/:id` | 204 |
 
-Backlog: [`docs/backlog.md`](docs/backlog.md).
+Backlog: [`docs/backlog.md`](docs/backlog.md). New here? Start with the [walkthrough](docs/WALKTHROUGH.md): one ticket through every stage.
