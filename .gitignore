@@ -5,4 +5,4 @@ coverage/
 .env.*
 !.env.example
 .claude/settings.local.json
-.claude/factory.log
+.factory/

@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   verify:
-    name: Lint, typecheck, test, coverage
+    name: Secrets, lint, typecheck, test, coverage
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Secret scan
+        run: npm run secrets:scan
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:coverage

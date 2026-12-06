@@ -23,6 +23,7 @@ console.log(
     `Uncommitted changes: ${git("status", "--porcelain").split("\n").filter(Boolean).length}`,
     "Specs:",
     ...specs,
-    "Reminder: no spec, no code. Run /ship-ticket <spec> to use the full pipeline.",
+    `Worktrees: ${git("worktree", "list").split("\n").filter(Boolean).length}`,
+    "Reminder: no spec, no code. /ship-ticket <spec> for one ticket, /parallel-tickets for several.",
   ].join("\n"),
 );

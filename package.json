@@ -15,7 +15,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "verify": "npm run lint && npm run typecheck && npm run test:coverage"
+    "verify": "npm run secrets:scan && npm run lint && npm run typecheck && npm run test:coverage",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "secrets:scan": "node scripts/factory/scan-secrets.mjs --all",
+    "factory:wt": "node scripts/factory/worktree.mjs",
+    "factory:parallel": "bash scripts/factory/parallel.sh",
+    "factory:trace": "node scripts/factory/trace-report.mjs"
   },
   "dependencies": {
     "fastify": "^5.12.8",
