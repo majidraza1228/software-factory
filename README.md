@@ -86,6 +86,9 @@ cd software-factory && npm install
 
 # 3. Create the target repo: an EMPTY repo at https://github.com/new (no README/license/.gitignore)
 
+# (optional) make /new-factory available in every folder, not only inside this repo
+mkdir -p ~/.claude/commands && cp .claude/commands/new-factory.md ~/.claude/commands/
+
 # 4. Install the factory into it (asks for and confirms the repo before anything else)
 claude
 #   /new-factory https://github.com/<owner>/<your-repo>
