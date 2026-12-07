@@ -43,7 +43,7 @@ in order and do not skip one. Each stage's full instructions are in the file nam
 | Test (red) | `.claude/agents/test-writer.md` | failing tests named by AC id, status `in_progress` |
 | Build (green) | `.claude/agents/builder.md` | smallest `src/` change, `npm run verify` green, status `in_review` |
 | Review | `.claude/agents/reviewer.md` | verdict in the spec's Review notes |
-| PR | `.claude/commands/ship-ticket.md` (step 9) | PR that links the spec, with the verdict and verify result |
+| PR | `.claude/commands/ship-ticket.md` (PR step) | PR that links the spec, with the verdict and verify result |
 
 - Work on a branch named `feat/task-NNN-...` (or in a worktree from `npm run factory:wt`), never on `main`.
 - Write the tests before the code, and do not change tests in the Build stage to make them pass.
