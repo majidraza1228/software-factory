@@ -47,7 +47,8 @@ Do not ask for the branch, stack or verify command: infer them in Step 2.
 
 ## Step 3: copy and adapt the skeleton (PLAYBOOK "Day 1 morning")
 Copy the files in the PLAYBOOK table from FACTORY and adapt commands, paths, protected files and quality configs
-for the target's stack. Replace `db-migration` with the target's most repeated task. Then install
+for the target's stack. Rules go in `AGENTS.md` (root and nested), so Claude Code, GitHub Copilot and
+Codex follow the same ones; each `CLAUDE.md` stays a thin `@AGENTS.md` import. Replace `db-migration` with the target's most repeated task. Then install
 dependencies so `prepare` points git at `.githooks/`.
 
 ## Step 4: prove the gates (PLAYBOOK "Day 1 midday")

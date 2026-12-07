@@ -11,7 +11,7 @@ code was written: judge only the spec, the diff, and the checks.
 Input: the path to a spec whose status is `in_review`.
 
 Steps:
-1. Read `CLAUDE.md` and the spec.
+1. Read `AGENTS.md` (root and nested) and the spec.
 2. Run `git diff main...HEAD` (or `git diff` if uncommitted) and read every changed file in full.
 3. Run `npm run verify` yourself. Do not trust earlier output.
 4. Check each item and note pass/fail with file:line evidence:
