@@ -16,8 +16,9 @@ Copy these from this repo and adapt names, commands and paths:
 
 | Copy | Adapt |
 | --- | --- |
-| `CLAUDE.md` (root) | commands, layout, conventions, the pipeline table |
-| `src/CLAUDE.md`, `test/CLAUDE.md`, `specs/CLAUDE.md` | your layering, test style, spec rules; add one per major package |
+| `AGENTS.md` (root) | commands, layout, conventions, the pipeline table (shared by Claude Code, Copilot and Codex) |
+| `src/AGENTS.md`, `test/AGENTS.md`, `specs/AGENTS.md` | your layering, test style, spec rules; add one per major package |
+| `CLAUDE.md` + nested `CLAUDE.md`, `.github/copilot-instructions.md` | nothing: they only point at the `AGENTS.md` beside them |
 | `specs/_template.md`, `specs/README.md`, `docs/backlog.md` | nothing at first |
 | `.claude/agents/*.md` | the verify command name, file globs each agent may touch |
 | `.claude/skills/*` | keep `pr-review` + `write-spec`; replace `db-migration` with your top repeated task |

@@ -83,7 +83,7 @@ Claude, or started Claude in a different folder. Restart Claude after pulling ne
 | Capability | Where | What it does |
 | --- | --- | --- |
 | Pipeline stage map | [`docs/sdlc-pipeline.md`](docs/sdlc-pipeline.md) | Plan, Design, Build, Test, PR as one workflow, with exit criteria per stage |
-| Hierarchical memory | `CLAUDE.md`, `src/CLAUDE.md`, `test/CLAUDE.md`, `specs/CLAUDE.md` | Repo-wide conventions plus per-directory rules agents load automatically |
+| Hierarchical memory | `AGENTS.md`, `src/AGENTS.md`, `test/AGENTS.md`, `specs/AGENTS.md` (each `CLAUDE.md` imports the one beside it) | Repo-wide conventions plus per-directory rules, shared by Claude Code, GitHub Copilot and Codex |
 | Agent-readable specs | `specs/_template.md`, `specs/TASK-*.md` | Scope in/out, Given/When/Then ACs, Design, Plan, Review notes |
 | Stage sub-agents | `.claude/agents/` | `planner`, `test-writer`, `builder`, `reviewer`, each with fresh context and scoped tools |
 | Skills | `.claude/skills/` | `pr-review` (read-only), `write-spec`, `db-migration`, each with `allowed-tools` |
@@ -95,6 +95,13 @@ Claude, or started Claude in a different folder. Restart Claude after pulling ne
 | Traces | `.factory/traces/`, `.factory/runs/`, `npm run factory:trace` | What every agent did, what was blocked, full verify output |
 | Rollout | [`PLAYBOOK.md`](PLAYBOOK.md) | Step-by-step to install this in another repo |
 | Bootstrap | `/new-factory [repo URL]` | Asks which git repo to build in first, confirms access, then follows the PLAYBOOK there |
+
+## Using GitHub Copilot or Codex in this repo
+The rules live in `AGENTS.md` (root, plus `src/`, `test/` and `specs/`), which Codex, GitHub Copilot's
+coding agent and most other agents read automatically. `CLAUDE.md` imports the same file, and
+`.github/copilot-instructions.md` points Copilot Chat at it, so every agent gets one set of rules.
+Those agents don't run Claude Code's slash commands or hooks: they follow the pipeline table in
+`AGENTS.md` stage by stage, and the git hooks and CI still enforce the guardrails for everyone.
 
 ## Hooks
 

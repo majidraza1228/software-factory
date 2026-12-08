@@ -8,7 +8,7 @@ allowed-tools: Read, Grep, Glob, Write, Edit
 
 Only create or edit files under `specs/` and `docs/backlog.md`.
 
-1. Read `specs/CLAUDE.md`, `specs/_template.md`, and one finished spec (e.g. TASK-001) for tone.
+1. Read `specs/AGENTS.md`, `specs/_template.md`, and one finished spec (e.g. TASK-001) for tone.
 2. Read the code the idea touches so criteria use real field and endpoint names.
 3. Pick the next free `TASK-NNN`. Create `specs/TASK-NNN-<kebab-slug>.md` from the template.
 4. Fill Problem, Scope (In **and** Out), Acceptance criteria, API changes, Non-functional.

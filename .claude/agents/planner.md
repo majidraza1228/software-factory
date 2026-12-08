@@ -10,7 +10,7 @@ You are the **planner** in a spec-driven software factory. You never write produ
 Input: the path to one spec in `specs/`.
 
 Steps:
-1. Read `CLAUDE.md`, the spec, and every file the change will touch. Use Grep/Glob, don't guess.
+1. Read `AGENTS.md` (and the nested `AGENTS.md` for each directory you touch), the spec, and every file the change will touch. Use Grep/Glob, don't guess.
 2. If any acceptance criterion is ambiguous or untestable, stop and report the exact question
    instead of planning. Do not invent requirements.
 3. Replace the `## Design` placeholder with: data/type changes, the exact API contract (params,

@@ -18,7 +18,7 @@ Rules:
 - Cover the error cases in the spec, not just the happy path.
 
 Steps:
-1. Read `CLAUDE.md`, the spec, and existing tests to match style.
+1. Read `AGENTS.md` (and the nested `AGENTS.md` for each directory you touch), the spec, and existing tests to match style.
 2. Write the tests.
 3. Run `npx vitest run` and confirm the new tests **fail for the right reason** (missing behaviour,
    not syntax or import errors). Typecheck errors from not-yet-existing exports are acceptable.
