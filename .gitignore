@@ -6,3 +6,6 @@ coverage/
 !.env.example
 .claude/settings.local.json
 .factory/
+__pycache__/
+*.pyc
+*.pyo
