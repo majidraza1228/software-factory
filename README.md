@@ -197,3 +197,5 @@ built this way: [fde_tracking](https://github.com/majidraza1228/fde_tracking).
 | DELETE | `/tasks/:id` | 204 |
 
 Backlog: [`docs/backlog.md`](docs/backlog.md). New here? Start with the [walkthrough](docs/WALKTHROUGH.md): one ticket through every stage.
+
+**Complete reference:** [`docs/REFERENCE-GUIDE.md`](docs/REFERENCE-GUIDE.md) — architecture, all stages, all guardrails, what can be improved, and the Dark Factory concept.
