@@ -10,3 +10,6 @@ Every backlog ticket becomes a spec here before any code is written.
 | Ticket | Title | Status |
 | --- | --- | --- |
 | [TASK-001](TASK-001-filter-and-paginate-tasks.md) | Filter, sort and paginate the task list | in_review |
+| [TASK-002](TASK-002-task-priorities.md) | Task priorities | in_review |
+| [TASK-003](TASK-003-due-dates-and-overdue.md) | Due dates and overdue flag | in_review |
+| [TASK-005](TASK-005-multi-step-autonomous-agent.md) | Multi-step autonomous agent with human sign-off | ready |
