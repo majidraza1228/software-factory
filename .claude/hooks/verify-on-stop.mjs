@@ -4,8 +4,13 @@
 // Full output is saved to .factory/runs/ so a human can inspect it before code review.
 import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { join } from "node:path";
 import { block, log, projectDir, readPayload } from "./lib.mjs";
+
+// Pin nvm's Node so conda's broken SQLite-linked node never shadows it in hook environments.
+const nvmBin = join(homedir(), ".nvm/versions/node/v22.23.2/bin");
+process.env.PATH = `${nvmBin}:/usr/local/bin:/usr/bin:/bin:${process.env.PATH ?? ""}`;
 
 const payload = await readPayload();
 

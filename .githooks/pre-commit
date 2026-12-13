@@ -1,7 +1,8 @@
 #!/usr/bin/env sh
-# Git pre-commit gate (installed by `npm install` via core.hooksPath). Catches what humans and
-# agents both might miss: leaked secrets, lint, types and failing tests. One command, no bypass.
+# Git pre-commit gate. Catches leaked secrets, lint, types and failing tests. No bypass.
 set -e
+# Pin nvm's Node so conda's broken SQLite-linked node never wins in the hook env.
+export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:/usr/local/bin:/usr/bin:/bin"
 echo "pre-commit: secret scan"
 node scripts/factory/scan-secrets.mjs --staged
 echo "pre-commit: lint + typecheck + tests"
