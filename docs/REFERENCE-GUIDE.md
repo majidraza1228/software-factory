@@ -739,6 +739,7 @@ software-factory/
 ├── PLAYBOOK.md                     ← step-by-step to install in another repo
 ├── README.md                       ← quick start
 ├── docs/
+│   ├── CTO-OVERVIEW.md             ← executive overview: concept, origins, industry map, reference repos
 │   ├── REFERENCE-GUIDE.md          ← this file
 │   ├── GETTING-STARTED.md          ← beginner setup (CLI + desktop app)
 │   ├── WALKTHROUGH.md              ← one ticket through every stage with side-by-side comparison
