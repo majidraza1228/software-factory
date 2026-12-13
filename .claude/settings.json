@@ -55,36 +55,36 @@
   "hooks": {
     "SessionStart": [
       {
-        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-context.mjs\"" }]
+        "hooks": [{ "type": "command", "command": "/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-context.mjs\"" }]
       }
     ],
     "PreToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit|Bash",
-        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\"" }]
+        "hooks": [{ "type": "command", "command": "/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\"" }]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit",
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-edit.mjs\"", "timeout": 120 }
+          { "type": "command", "command": "/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-edit.mjs\"", "timeout": 120 }
         ]
       },
       {
         "matcher": "*",
-        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/trace.mjs\"" }]
+        "hooks": [{ "type": "command", "command": "/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node \"$CLAUDE_PROJECT_DIR/.claude/hooks/trace.mjs\"" }]
       }
     ],
     "SubagentStop": [
       {
-        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/trace.mjs\"" }]
+        "hooks": [{ "type": "command", "command": "/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node \"$CLAUDE_PROJECT_DIR/.claude/hooks/trace.mjs\"" }]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify-on-stop.mjs\"", "timeout": 300 }
+          { "type": "command", "command": "/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify-on-stop.mjs\"", "timeout": 300 }
         ]
       }
     ]

@@ -51,6 +51,11 @@ for the target's stack. Rules go in `AGENTS.md` (root and nested), so Claude Cod
 Codex follow the same ones; each `CLAUDE.md` stays a thin `@AGENTS.md` import. Replace `db-migration` with the target's most repeated task. Then install
 dependencies so `prepare` points git at `.githooks/`.
 
+**SQLite fix (mandatory):** After copying `.claude/settings.json`, replace every `"node "` in the
+`hooks` commands with the absolute path `"/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node "`.
+This prevents conda's SQLite-broken Node from being picked up by Claude Code's hook runner.
+Run: `sed -i '' 's|"node \\\\"|"/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node \\\\"|g' .claude/settings.json`
+
 ## Step 4: prove the gates (PLAYBOOK "Day 1 midday")
 Run each blocked action from the PLAYBOOK against the copied hooks and record the result table.
 
