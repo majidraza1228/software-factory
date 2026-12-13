@@ -62,18 +62,40 @@ $ claude                      # sign in the first time, then type /exit
 ```
 
 **A2. Install the factory into your repo**
+
+There are two ways to call `/new-factory`:
+
+*Shortcut — pass everything in one line (zero questions):*
 ```bash
-$ cd ~/factory
+$ cd ~/factory/software-factory
 $ claude
-/new-factory https://github.com/<you>/my-app
+/new-factory https://github.com/<you>/my-app  A FastAPI service that does X
 ```
-Answer its questions (what you are building, stack, branch) and say "yes" when it repeats them back.
-It clones the repo to `~/factory/my-app`, copies and adapts the factory, proves the hooks block bad
-actions, and pushes. Type `/exit` when it reports done.
+When the argument has **both** a URL and a description, the command asks nothing. It infers the
+branch, stack, and verify command itself. The project is cloned to `~/projects/my-app`.
+
+*Standard — let it ask once:*
+```bash
+$ cd ~/factory/software-factory
+$ claude
+/new-factory
+```
+It asks **one question** (repo URL + what it should build). After you answer it proceeds without
+further questions, cloning to `~/projects/my-app`.
+
+Either way: it copies and adapts the factory files, proves the hooks block bad actions, commits to
+`main` (empty repo) or opens a `factory/bootstrap` PR (existing repo), then proposes the first
+2–3 tickets. Approve via Slack or the session. Type `/exit` when it reports done.
+
+**What it figures out itself — you do not need to say:**
+- Default branch (from `git ls-remote`)
+- Stack: TypeScript/Node, Python/FastAPI, React, etc.
+- Verify command: `npm run verify` or `make verify`
+- First ticket proposals (from your one-sentence description)
 
 **A3. Write the first spec**
 ```bash
-$ cd ~/factory/my-app && npm install
+$ cd ~/projects/my-app && npm install
 $ claude
 /new-spec "Users can sign up with email and password"
 ```
@@ -96,7 +118,7 @@ $ npm run factory:trace                          # what the hooks saw and blocke
 $ cat .factory/runs/latest-verify.log            # must show exit: 0
 ```
 Open the PR on GitHub, check CI is green, read the spec's Review notes and the diff, and merge. Then
-clean up: `$ cd ~/factory/my-app && git pull && npm run factory:wt -- remove TASK-001`.
+clean up: `$ cd ~/projects/my-app && git pull && npm run factory:wt -- remove TASK-001`.
 
 ---
 
@@ -110,21 +132,22 @@ Download the app (links on https://code.claude.com/docs/en/desktop-quickstart), 
 
 **B2. Install the factory into your repo**
 1. Start a new session. In the row under the prompt box, choose the **Local** environment, then the
-   folder control, **Open folder…**, and pick `~/factory`.
-2. In the prompt box type `/new-factory https://github.com/<you>/my-app` (type `/` to see the
-   command list; `new-factory` appears after step 1's copy).
-3. Answer its questions and approve the actions it proposes. When done, it has pushed the factory to
-   your repo and cloned it at `~/factory/my-app`.
+   folder control, **Open folder…**, and pick `~/factory/software-factory`.
+2. In the prompt box, pass the URL and a description together to skip all questions:
+   `/new-factory https://github.com/<you>/my-app  A FastAPI service that does X`
+   (type `/` to see the command list; `new-factory` appears after step 1's copy).
+3. It infers the branch, stack and verify command itself. When done it has pushed the factory to your
+   repo and cloned it at `~/projects/my-app`. Type `/exit`.
 
 **B3. Write the first spec**
-Start a **new session** with **Open folder…** set to `~/factory/my-app` (a new session loads that
+Start a **new session** with **Open folder…** set to `~/projects/my-app` (a new session loads that
 repo's `CLAUDE.md`, commands and hooks). Open the terminal pane (**Ctrl+`**) and run `$ npm install`.
 Then type `/new-spec "Users can sign up with email and password"` in the prompt box and review the
 spec it writes.
 
 **B4. Build it**
 In the terminal pane run `$ npm run factory:wt -- new TASK-001`. Start a **new session** whose folder
-is `~/factory/my-app-worktrees/task-001`, and type `/ship-ticket specs/TASK-001-email-signup.md`.
+is `~/projects/my-app-worktrees/task-001`, and type `/ship-ticket specs/TASK-001-email-signup.md`.
 Watch the sub-agents in the tasks pane and the edits in the diff view.
 
 **B5. Inspect and merge**
@@ -165,7 +188,7 @@ stacked PRs retarget to `main` after each merge.
 | Symptom | Cause and fix |
 | --- | --- |
 | `Unknown command: /new-factory` | Typed in the terminal instead of inside Claude; or `~/.claude/commands/new-factory.md` is missing (redo step 1); or Claude was open before the copy (start a new session) |
-| `cd: no such file or directory: ~/factory/software-factory` | The factory was never cloned; do step 1 |
+| `cd: no such file or directory: ~/factory/software-factory` | The factory was never cloned; do step 1. Projects land in `~/projects/<repo>`, not `~/factory/<repo>` |
 | `dyld: Symbol not found: _sqlite3_changes64` on `npm install` | conda's Node; `conda deactivate`, `brew install node`, retry |
 | `warn: CPU lacks AVX support` | Harmless warning on older Intel Macs; reinstall Claude Code if it crashes |
 | `git clone` asks for a password | `gh auth login`, then clone again |

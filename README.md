@@ -45,15 +45,16 @@ $ mkdir -p ~/.claude/commands && cp .claude/commands/new-factory.md ~/.claude/co
 
 **4. Let the factory set it up**
 ```bash
-$ cd ~/factory && claude
-/new-factory https://github.com/<you>/<your-repo>
+$ cd ~/factory/software-factory && claude
+/new-factory https://github.com/<you>/<your-repo>  What it should build, in one sentence
 ```
-Answer its questions (what you are building, which branch). It clones your repo to
-`~/factory/<your-repo>`, adds the factory, checks the safety hooks, and pushes. Type `/exit` when done.
+Pass the URL **and** a description together — it asks nothing else. It infers the branch and stack
+itself, clones your repo to `~/projects/<your-repo>`, adds the factory, checks the safety hooks,
+and pushes. Type `/exit` when done.
 
 **5. Describe your first feature**
 ```bash
-$ cd ~/factory/<your-repo> && npm install && claude
+$ cd ~/projects/<your-repo> && npm install && claude
 /new-spec "what the feature should do, in one sentence"
 ```
 Open the new file in `specs/` and check the acceptance criteria say what you want. Type `/exit`.
@@ -62,7 +63,7 @@ Open the new file in `specs/` and check the acceptance criteria say what you wan
 ```bash
 $ ls specs/                                  # find the file name, e.g. TASK-001-login-page.md
 $ npm run factory:wt -- new TASK-001
-$ cd ../<your-repo>-worktrees/task-001
+$ cd ~/projects/<your-repo>-worktrees/task-001
 $ claude "/ship-ticket specs/TASK-001-login-page.md"
 ```
 Claude plans it, writes failing tests, writes the code until every check passes, has a separate
@@ -159,26 +160,27 @@ cd software-factory && npm install
 # (optional) make /new-factory available in every folder, not only inside this repo
 mkdir -p ~/.claude/commands && cp .claude/commands/new-factory.md ~/.claude/commands/
 
-# 4. Install the factory into it (asks for and confirms the repo before anything else)
+# 4. Install the factory (pass URL + description — it asks nothing else)
+#    Project is cloned to ~/projects/<your-repo>, never inside ~/factory/
 claude
-#   /new-factory https://github.com/<owner>/<your-repo>
-#   it clones to ~/factory/<your-repo>, copies + adapts the factory, proves the gates, pushes; then /exit
+#   /new-factory https://github.com/<owner>/<your-repo>  One sentence describing what it builds
+#   infers branch + stack itself; proves gates; commits to main (empty) or opens factory/bootstrap PR; then /exit
 
 # 5. Work in the new repo (fresh session so its hooks and CLAUDE.md load)
-cd ../<your-repo> && npm install
+cd ~/projects/<your-repo> && npm install
 claude
 #   /new-spec "<your first feature>"
 #   read specs/TASK-001-*.md, fix the acceptance criteria, then /exit
 
 # 6. One worktree + branch per ticket, then ship it
-ls specs/TASK-001-*                         # note the exact file name
+ls specs/TASK-001-*                                      # note the exact file name
 npm run factory:wt -- new TASK-001
-cd ../<your-repo>-worktrees/task-001
-claude "/ship-ticket specs/TASK-001-<slug>.md"   # planner -> test-writer -> builder -> reviewer -> PR
+cd ~/projects/<your-repo>-worktrees/task-001
+claude "/ship-ticket specs/TASK-001-<slug>.md"           # planner -> test-writer -> builder -> reviewer -> PR
 
 # 7. Inspect, then review and merge the PR on GitHub (run inside the worktree)
 npm run factory:trace
-cat .factory/runs/latest-verify.log         # must show exit: 0
+cat .factory/runs/latest-verify.log                      # must show exit: 0
 ```
 
 Several tickets at once: `/parallel-tickets TASK-002 TASK-003`. Turn on "Automatically delete head
