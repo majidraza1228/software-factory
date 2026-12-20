@@ -1,7 +1,7 @@
 ---
 id: TASK-002
 title: Task priorities
-status: in_review
+status: done
 owner: majidraza1228
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-001
 title: Filter, sort and paginate the task list
-status: in_review
+status: done
 owner: majidraza1228
 ---
 

@@ -52,9 +52,13 @@ Codex follow the same ones; each `CLAUDE.md` stays a thin `@AGENTS.md` import. R
 dependencies so `prepare` points git at `.githooks/`.
 
 **SQLite fix (mandatory):** After copying `.claude/settings.json`, replace every `"node "` in the
-`hooks` commands with the absolute path `"/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node "`.
+`hooks` commands with the absolute path of the user's Node binary.
 This prevents conda's SQLite-broken Node from being picked up by Claude Code's hook runner.
-Run: `sed -i '' 's|"node \\\\"|"/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node \\\\"|g' .claude/settings.json`
+Run these two commands in the target repo (the second captures the actual path at install time):
+```
+NODE_BIN=$(node -e "process.stdout.write(process.execPath)")
+sed -i '' "s|\"node \\\\\"|\"${NODE_BIN} \\\\\"|g" .claude/settings.json
+```
 
 ## Step 4: prove the gates (PLAYBOOK "Day 1 midday")
 Run each blocked action from the PLAYBOOK against the copied hooks and record the result table.
