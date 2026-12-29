@@ -4,6 +4,8 @@ A small task-tracking API (Fastify + TypeScript) that is built and maintained by
 Software Factory**: every change flows from a written spec through isolated sub-agents and
 deterministic gates before a human ever reviews a PR.
 
+![Agentic Software Factory](docs/images/agentic-software-factory.jpg)
+
 ```
  backlog idea ──/new-spec──▶ specs/TASK-NNN.md (ready)
                                    │  /ship-ticket
